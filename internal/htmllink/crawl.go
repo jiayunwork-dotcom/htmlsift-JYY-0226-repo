@@ -8,7 +8,10 @@ import (
 )
 
 func linkHost(l Link) string {
-	u, err := url.Parse(l.Href)
+	u, err := url.Parse(l.Resolved)
+	if err != nil || u.Host == "" {
+		u, err = url.Parse(l.Href)
+	}
 	if err != nil {
 		return ""
 	}
